@@ -1,0 +1,356 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blue-50: #fbf6fd;
+  --color-blue-100: #f5e8fa;
+  --color-blue-200: #edd2f6;
+  --color-blue-300: #e0afef;
+  --color-blue-400: #cc7fe3;
+  --color-blue-500: #b14ed2;
+  --color-blue-600: #702082; /* Official Taco Bell Purple */
+  --color-blue-700: #5b176b;
+  --color-blue-800: #4c1458;
+  --color-blue-900: #3f1249;
+  --color-blue-950: #1c0322;
+
+  --color-red-50: #fefbeb;
+  --color-red-100: #fef3c7;
+  --color-red-200: #fde68a;
+  --color-red-300: #fcd34d;
+  --color-red-400: #fbbf24;
+  --color-red-500: #f59e0b; /* Warm yellow/amber */
+  --color-red-600: #d97706;
+  --color-red-700: #b45309;
+  --color-red-800: #92400e;
+  --color-red-900: #78350f;
+  --color-red-950: #451a03;
+
+  --color-rose-50: #fefbeb;
+  --color-rose-100: #fef3c7;
+  --color-rose-200: #fde68a;
+  --color-rose-300: #fcd34d;
+  --color-rose-400: #fbbf24;
+  --color-rose-500: #f59e0b;
+  --color-rose-600: #d97706;
+  --color-rose-700: #b45309;
+  --color-rose-800: #92400e;
+  --color-rose-900: #78350f;
+  --color-rose-950: #451a03;
+}
+
+/* Global Dark Mode Overrides */
+.dark body,
+.dark .bg-slate-50,
+.dark .min-h-screen {
+  background-color: #090d16 !important; /* Premium deep dark background */
+  color: #f8fafc !important;
+}
+
+/* Layered cards and pages */
+.dark .bg-white {
+  background-color: #111827 !important; /* Solid slate-900 for cards & sheet pages */
+}
+
+/* High-contrast and elegant text hierarchy */
+.dark .text-slate-900 {
+  color: #ffffff !important; /* Pure white for titles, main labels, item names */
+}
+
+.dark .text-slate-800 {
+  color: #f1f5f9 !important; /* Off-white for general text and values */
+}
+
+.dark .text-slate-700 {
+  color: #cbd5e1 !important; /* Cool grey for secondary labels */
+}
+
+.dark .text-slate-600 {
+  color: #94a3b8 !important; /* Muted grey for descriptions and helpers */
+}
+
+.dark .text-slate-500 {
+  color: #64748b !important; /* Darker grey for placeholders and status */
+}
+
+.dark .text-slate-400 {
+  color: #475569 !important; /* Very muted grey */
+}
+
+/* Data Contrast: Make inactive/0 values legible but clearly secondary */
+.dark .text-slate-300,
+.dark .dark\:text-slate-600,
+.dark .text-slate-400,
+.dark .placeholder\:text-slate-300 {
+  color: #64748b !important; /* Standard Tailwind Slate-500 - elegant & perfectly legible but secondary */
+}
+
+/* Table Legibility: Soften borders and add zebra-striping strictly for dark mode */
+.dark table {
+  border-collapse: collapse !important;
+}
+
+.dark tr,
+.dark th,
+.dark td,
+.dark .divide-slate-100 > *,
+.dark .border-slate-200,
+.dark .border-slate-100 {
+  border-color: #172235 !important; /* Soft, subtle borders instead of harsh high-contrast ones */
+}
+
+/* Remove all vertical cell borders (outlines) inside tables to match the Planner's modern flat feel */
+.dark th,
+.dark td,
+.dark .border-r,
+.dark .border-l,
+.dark .border-x,
+.dark .border-l-2,
+.dark .border-r-2 {
+  border-left: none !important;
+  border-right: none !important;
+}
+
+/* Soften horizontal borders in dark mode to blend seamlessly */
+.dark tr,
+.dark .border-b,
+.dark .border-b-2 {
+  border-bottom: 1px solid #141c2c !important;
+}
+
+.dark .pg-page {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.dark tbody tr:nth-child(even) {
+  background-color: #141c2c !important; /* Subtle zebra-striping background */
+}
+
+.dark tbody tr:nth-child(odd) {
+  background-color: #111827 !important; /* Card background */
+}
+
+.dark tbody tr:hover {
+  background-color: #1b2639 !important; /* Highlight on hover */
+}
+
+/* Section headers and table backgrounds */
+.dark #drop-view-header-sticky {
+  background-color: #090d16 !important;
+  border-bottom-color: #172235 !important;
+}
+
+.dark .bg-slate-50:not(body):not(.min-h-screen) {
+  background-color: #162032 !important; /* Slightly lighter deep slate for structural cells */
+}
+
+.dark .bg-slate-100 {
+  background-color: #1e293d !important; /* Slate-800 for row headers & sub-sections */
+}
+
+/* Input Visibility: Distinct dark shade background, border, and clear interaction cues */
+.dark input:not(.bg-transparent),
+.dark select,
+.dark textarea {
+  background-color: #0b111e !important; /* Distinct dark background shade */
+  color: #ffffff !important;
+  border: 1px solid #31425f !important; /* Crisp, readable border */
+  border-radius: 6px !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4) !important;
+}
+
+.dark input::placeholder {
+  color: #475569 !important;
+}
+
+.dark input:not(.bg-transparent):focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: #702082 !important; /* Taco Bell Purple focused border */
+  box-shadow: 0 0 0 2px rgba(112, 32, 130, 0.3), inset 0 2px 4px rgba(0, 0, 0, 0.4) !important;
+  outline: none !important;
+}
+
+/* Ensure inputs inside tables styled as transparent remain seamless, transparent, and borderless */
+.dark table input.bg-transparent,
+.dark table input {
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Restore borders for designated standalone inputs inside tables, like those in the Planner */
+.dark table input.rounded-md {
+  background-color: #0b111e !important;
+  border: 1px solid #31425f !important;
+  border-radius: 6px !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Hover effects */
+.dark .hover\:bg-slate-50:hover {
+  background-color: #1a2538 !important;
+}
+
+.dark .hover\:bg-slate-100:hover {
+  background-color: #223049 !important;
+}
+
+/* Primary actions */
+.dark .bg-blue-600.text-white {
+  background-color: #702082 !important; /* Taco Bell Purple */
+  color: #ffffff !important;
+}
+
+.dark .bg-blue-600.text-white:hover {
+  background-color: #5b176b !important;
+}
+
+/* Secondary actions and outline buttons */
+.dark .bg-slate-100.text-slate-700 {
+  background-color: #1e293d !important;
+  color: #cbd5e1 !important;
+  border-color: #2d3d5a !important;
+}
+
+.dark .bg-slate-100.text-slate-700:hover {
+  background-color: #27354f !important;
+}
+
+/* Active States: Brighter border or highly visible saturated accent color for active toggles */
+.dark .bg-slate-900 {
+  background-color: #1d283c !important; /* Elevated interactive background */
+  color: #ffffff !important;
+  border-color: #4f46e5 !important; /* Bright Indigo border */
+  box-shadow: 0 0 8px rgba(79, 70, 229, 0.4) !important;
+}
+
+.dark .bg-blue-600 {
+  background-color: #702082 !important; /* Taco Bell Purple */
+  color: #ffffff !important;
+  border-color: #a855f7 !important; /* Brilliant bright purple border */
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.5) !important;
+}
+
+/* Ensure active Drop View tab pops against the dark background */
+.dark .font-extrabold.bg-white {
+  background-color: #1d283c !important;
+  color: #ffffff !important;
+  border-color: #3b82f6 !important; /* Saturated blue border */
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.3) !important;
+}
+
+/* Empty States: Enhance 'No Prep Assigned' card to stand out clearly from the main bg */
+.dark .border-dashed {
+  background-color: #141c2c !important; /* Elevated card background */
+  border-color: #31425f !important; /* Crisp, subtle dashed border */
+  border-style: dashed !important;
+  border-width: 1px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark .bg-slate-50.border-slate-200.rounded-full {
+  background-color: #1d283c !important;
+  border-color: #31425f !important;
+}
+
+/* SVGs & Donut charts */
+.dark circle[stroke="#f1f5f9"] {
+  stroke: #162032 !important;
+}
+
+/* Header customization */
+.dark header.bg-white {
+  background-color: #0b0f19 !important;
+  border-color: #1f293d !important;
+}
+
+/* Verified Drop Cells (Translucent Emerald Green with bright text) */
+.dark .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+  color: #34d399 !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+.dark .text-emerald-700 {
+  color: #34d399 !important;
+}
+
+/* Verified Carry Over Cells (Translucent Blue with bright text) */
+.dark .bg-blue-100 {
+  background-color: rgba(59, 130, 246, 0.15) !important;
+  color: #60a5fa !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+}
+
+.dark .text-blue-700 {
+  color: #60a5fa !important;
+}
+
+/* Populated Items & Inputs (Warm Gold/Amber) */
+.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.08) !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+  color: #fbbf24 !important;
+}
+
+.dark .border-amber-300 {
+  border-color: rgba(245, 158, 11, 0.3) !important;
+}
+
+.dark .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.15) !important;
+  color: #fbbf24 !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+}
+
+.dark .text-amber-700,
+.dark .text-amber-800,
+.dark .text-amber-600 {
+  color: #fbbf24 !important;
+}
+
+.dark .bg-amber-50\/40 {
+  background-color: rgba(245, 158, 11, 0.08) !important;
+  border-color: rgba(245, 158, 11, 0.2) !important;
+}
+
+/* Restored Crisp Rose/Red Accents for Waste & Overestimation in Dark Mode */
+.dark .text-rose-600 {
+  color: #f43f5e !important; /* Vibrant Red-Rose for warning and waste visibility */
+}
+
+.dark .text-rose-700 {
+  color: #fda4af !important;
+}
+
+.dark .text-rose-800 {
+  color: #ffe4e6 !important;
+}
+
+.dark .bg-rose-50 {
+  background-color: rgba(244, 63, 94, 0.1) !important;
+}
+
+.dark .bg-rose-50\/40 {
+  background-color: rgba(244, 63, 94, 0.1) !important;
+  border-color: rgba(244, 63, 94, 0.2) !important;
+}
+
+.dark .border-rose-100 {
+  border-color: rgba(244, 63, 94, 0.25) !important;
+}
+
+.dark .bg-rose-100 {
+  background-color: rgba(244, 63, 94, 0.2) !important;
+}
+
+/* General Layout tweaks */
+.dark .shadow-sm {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark .bg-emerald-500 {
+  background-color: #10b981 !important;
+}
